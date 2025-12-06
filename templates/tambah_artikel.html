@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Artikel - Al-Bayan Balai Literasi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+       <div class="container">
+        {% include 'includes/header.html' %}
+       </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Content Left -->
+            <div class="content-left">
+                <!-- Breadcrumb -->
+                <div class="breadcrumb">
+                    <a href="{{ url_for('index') }}">beranda</a>
+                  <div class="breadcrumb-marquee-inline">
+                    <span class="marquee-text">
+                      selamat datatng di tambahkah artikel disin anda bisa menambahkan artikel mulai dari judul samapai  
+                      gambar, kategori,nama penulis, dan lain lainya, semoga senang dengan fitu fitur admin yang sudah ada
+                      jika mash kurang bisa hubungi kami di contact +6283870990080, terima kasih 
+                    </span>
+                  </div>      
+                </div>
+                
+
+                <!-- Page Title -->
+                <div class="content-page">
+                    <h2>Tambah Artikel Baru</h2>
+                    <p>Buat artikel baru untuk dipublikasikan di website Al-Bayan.</p>
+                </div>
+
+                <!-- Form Section -->
+                <div class="form-section">
+                    <h2>Form Tambah Artikel</h2>
+                    
+                    <!-- Flash Messages -->
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                <div class="form-message-horizontal {{ category }}">
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+
+                    <form method="POST" action="{{ url_for('tambah_artikel') }}" enctype="multipart/form-data">
+                        <!-- Judul Artikel -->
+                        <div class="form-group">
+                            <label for="judul">Judul Artikel *</label>
+                            <input type="text" 
+                                   id="judul" 
+                                   name="judul" 
+                                   required 
+                                   maxlength="200"
+                                   placeholder="Masukkan judul artikel yang menarik"
+                                   value="{{ request.form.judul if request.form.judul else '' }}">
+                        </div>
+
+                        <!-- Kategori -->
+                        <div class="form-group">
+                            <label for="kategori">Kategori *</label>
+                            <select id="kategori" name="kategori" required>
+                                <option value="">Pilih Kategori</option>
+                                <option value="Tafsir Kontemporer" {% if request.form.kategori == 'Tafsir Kontemporer' %}selected{% endif %}>Tafsir Kontemporer</option>
+                                <option value="Tafsir Modern" {% if request.form.kategori == 'Tafsir Modern' %}selected{% endif %}>Tafsir Modern</option>
+                                <option value="Hermeneutika" {% if request.form.kategori == 'Hermeneutika' %}selected{% endif %}>Hermeneutika</option>
+                                <option value="Fiqih Modern" {% if request.form.kategori == 'Fiqih Modern' %}selected{% endif %}>Fiqih Modern</option>
+                                <option value="Sejarah Tafsir" {% if request.form.kategori == 'Sejarah Tafsir' %}selected{% endif %}>Sejarah Tafsir</option>
+                                <option value="Kajian Hadis" {% if request.form.kategori == 'Kajian Hadis' %}selected{% endif %}>Kajian Hadis</option>
+                                <option value="Semantik Al-Qur'an" {% if request.form.kategori == 'Semantik Al-Qur\'an' %}selected{% endif %}>Semantik Al-Qur'an</option>
+                                <option value="Lainnya" {% if request.form.kategori == 'Lainnya' %}selected{% endif %}>Lainnya</option>
+                            </select>
+                        </div>
+
+                        <!-- Gambar Utama -->
+                        <div class="form-group">
+                            <label for="gambar">Gambar Utama *</label>
+                            <input type="file" 
+                                   id="gambar" 
+                                   name="gambar" 
+                                   accept="image/*"
+                                   required>
+                            <small>Ukuran maksimal 2MB. Format: JPG, PNG, GIF. Gambar akan ditampilkan di artikel utama.</small>
+                            <div id="imagePreviewContainer" style="margin-top: 10px; display: none;">
+                                <p>Preview Gambar:</p>
+                                <img id="imagePreview" 
+                                     alt="Preview gambar" 
+                                     style="max-width: 300px; height: auto; border: 1px solid #ddd; border-radius: 4px; padding: 5px;">
+                            </div>
+                        </div>
+
+                        <!-- Isi Artikel -->
+                        <div class="form-group">
+                            <label for="isi">Isi Artikel *</label>
+                            <textarea id="isi" 
+                                      name="isi" 
+                                      rows="15" 
+                                      required 
+                                      placeholder="Tulis isi artikel lengkap di sini. Anda bisa menggunakan HTML untuk format teks seperti &lt;strong&gt;teks tebal&lt;/strong&gt;, &lt;em&gt;teks miring&lt;/em&gt;, &lt;p&gt;paragraf&lt;/p&gt;, dll.">{{ request.form.isi if request.form.isi else '' }}</textarea>
+                            <small>Gunakan HTML untuk format teks. Panjang minimal 500 karakter.</small>
+                        </div>
+
+                        <!-- Penulis -->
+                        <div class="form-group">
+                            <label for="penulis">Penulis</label>
+                            <input type="text" 
+                                   id="penulis" 
+                                   name="penulis" 
+                                   placeholder="Nama penulis (default: Admin)"
+                                   value="{{ request.form.penulis if request.form.penulis else '' }}">
+                        </div>
+
+                        <!-- Ringkasan -->
+                        <div class="form-group">
+                            <label for="ringkasan">Ringkasan Artikel</label>
+                            <textarea id="ringkasan" 
+                                      name="ringkasan" 
+                                      rows="3" 
+                                      placeholder="Ringkasan singkat artikel (akan ditampilkan di halaman depan)"
+                                      maxlength="300">{{ request.form.ringkasan if request.form.ringkasan else '' }}</textarea>
+                            <small>Maksimal 300 karakter. Akan ditampilkan di halaman depan.</small>
+                        </div>
+
+                        <!-- Tags -->
+                        <div class="form-group">
+                            <label for="tags">Tags / Keywords</label>
+                            <input type="text" 
+                                   id="tags" 
+                                   name="tags" 
+                                   placeholder="pisahkan dengan koma, contoh: tafsir, quran, hermeneutika, islam"
+                                   value="{{ request.form.tags if request.form.tags else '' }}">
+                            <small>Tags membantu pengunjung menemukan artikel Anda. Pisahkan dengan koma.</small>
+                        </div>
+
+                        <!-- Status Artikel -->
+                        <div class="form-group">
+                            <label>Status Artikel *</label>
+                            <div style="display: flex; gap: 20px; margin-top: 10px;">
+                                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                    <input type="radio" 
+                                           name="status" 
+                                           value="published" 
+                                           checked>
+                                    <span style="font-weight: 500;">Published</span>
+                                    <small style="color: #666; font-weight: normal;">(Artikel langsung ditampilkan)</small>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                    <input type="radio" 
+                                           name="status" 
+                                           value="draft">
+                                    <span style="font-weight: 500;">Draft</span>
+                                    <small style="color: #666; font-weight: normal;">(Simpan sebagai draft)</small>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Character Counter -->
+                        <div style="background: #f8f9fa; padding: 10px; border-radius: 4px; margin: 15px 0; font-size: 14px;">
+                            <div style="display: flex; justify-content: space-between;">
+                                <span>Jumlah karakter: <span id="charCount">0</span></span>
+                                <span>Jumlah kata: <span id="wordCount">0</span></span>
+                            </div>
+                            <div style="margin-top: 5px; color: #666;">
+                                <small>Panjang artikel yang disarankan: 800-2000 kata</small>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div style="display: flex; gap: 15px; margin-top: 30px;">
+                            <button type="submit" class="btn" style="flex: 1; padding: 12px 20px; font-size: 16px;">
+                                <span style="margin-right: 8px;">📝</span> Uploads
+                            </button>
+                            
+                            <a href="{{ url_for('admin_dashboard') }}" 
+                               class="btn" 
+                               style="background: #95a5a6; text-decoration: none; text-align: center; padding: 12px 20px;">
+                                <span style="margin-right: 8px;">↩️</span> Kembali
+                            </a>
+                            
+                            <button type="reset" 
+                                    class="btn" 
+                                    style="background: #7f8c8d; padding: 12px 20px;">
+                                <span style="margin-right: 8px;">🗑️</span> Reset Form
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Preview Section -->
+                <div class="content-page" style="margin-top: 30px;">
+                    <h3>Preview Artikel</h3>
+                    <div style="background: #f8f9fa; padding: 25px; border-radius: 5px; border: 1px solid #e8f5e8;">
+                        <div id="livePreview">
+                            <h4 style="color: #2c3e50; margin-bottom: 15px;" id="previewTitle">Judul Artikel Akan Ditampilkan Di Sini</h4>
+                            
+                            <div style="display: flex; gap: 20px; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #e8f5e8;">
+                                <div>
+                                    <div style="font-size: 12px; color: #666; margin-bottom: 5px;">KATEGORI</div>
+                                    <div style="font-weight: 500;" id="previewCategory">-</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 12px; color: #666; margin-bottom: 5px;">PENULIS</div>
+                                    <div style="font-weight: 500;" id="previewAuthor">Admin</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 12px; color: #666; margin-bottom: 5px;">STATUS</div>
+                                    <div style="font-weight: 500; color: #27ae60;" id="previewStatus">Published</div>
+                                </div>
+                            </div>
+                            
+                            <div id="previewImageContainer" style="margin-bottom: 20px; display: none;">
+                                <div style="width: 100%; height: 200px; background: #eee; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #777;">
+                                    Gambar Artikel
+                                </div>
+                            </div>
+                            
+                            <div id="previewContent" style="line-height: 1.6; color: #555;">
+                                <p style="font-style: italic; color: #777;">Isi artikel akan ditampilkan di sini saat Anda mengetik...</p>
+                            </div>
+                            
+                            <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #e8f5e8;">
+                                <div style="font-size: 14px; color: #666;">
+                                    <strong>Tags:</strong> <span id="previewTags">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Content Right -->
+            <div class="content-right">
+                <!-- Panduan -->
+                <div class="popular-posts">
+                    <h3>Panduan Menulis</h3>
+                    
+                    <div class="popular-item">
+                        <div class="popular-number">1️⃣</div>
+                        <div class="popular-title">
+                            <strong>Judul yang Menarik</strong>
+                            <small style="display: block; color: #666; font-weight: normal; margin-top: 5px;">
+                                Buat judul yang informatif dan menarik perhatian
+                            </small>
+                        </div>
+                    </div>
+                    
+                    <div class="popular-item">
+                        <div class="popular-number">2️⃣</div>
+                        <div class="popular-title">
+                            <strong>Gambar Berkualitas</strong>
+                            <small style="display: block; color: #666; font-weight: normal; margin-top: 5px;">
+                                Gunakan gambar yang relevan dan berkualitas tinggi
+                            </small>
+                        </div>
+                    </div>
+                    
+                    <div class="popular-item">
+                        <div class="popular-number">3️⃣</div>
+                        <div class="popular-title">
+                            <strong>Struktur yang Jelas</strong>
+                            <small style="display: block; color: #666; font-weight: normal; margin-top: 5px;">
+                            Gunakan sub-judul dan paragraf yang terstruktur
+                            </small>
+                        </div>
+                    </div>
+                    
+                    <div class="popular-item">
+                        <div class="popular-number">4️⃣</div>
+                        <div class="popular-title">
+                            <strong>Optimasi SEO</strong>
+                            <small style="display: block; color: #666; font-weight: normal; margin-top: 5px;">
+                                Tambahkan tags dan keywords yang relevan
+                            </small>
+                        </div>
+                    </div>
+                    
+                    <div class="popular-item">
+                        <div class="popular-number">5️⃣</div>
+                        <div class="popular-title">
+                            <strong>Review Sebelum Publikasi</strong>
+                            <small style="display: block; color: #666; font-weight: normal; margin-top: 5px;">
+                                Selalu preview artikel sebelum publish
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tips Cepat -->
+                <div class="popular-posts" style="margin-top: 20px;">
+                    <h3>Tips Cepat</h3>
+                    <div style="padding: 15px; background: #f8f9fa; border-radius: 5px; font-size: 14px;">
+                        <ul style="margin: 0; padding-left: 20px;">
+                            <li style="margin-bottom: 8px;">Gunakan <code>&lt;strong&gt;</code> untuk <strong>teks penting</strong></li>
+                            <li style="margin-bottom: 8px;">Gunakan <code>&lt;em&gt;</code> untuk <em>penekanan</em></li>
+                            <li style="margin-bottom: 8px;">Gunakan <code>&lt;h3&gt;</code> untuk sub-judul</li>
+                            <li style="margin-bottom: 8px;">Pisahkan dengan <code>&lt;p&gt;</code> untuk paragraf baru</li>
+                            <li style="margin-bottom: 8px;">Gunakan <code>&lt;ul&gt;</code> dan <code>&lt;li&gt;</code> untuk daftar</li>
+                            <li>Tambahkan <code>&lt;br&gt;</code> untuk line break</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Statistik -->
+                <div class="popular-posts" style="margin-top: 20px;">
+                    <h3>Statistik</h3>
+                    
+                    <div class="popular-item">
+                        <div class="popular-number">📊</div>
+                        <div class="popular-title">
+                            <div>Artikel Hari Ini</div>
+                            <small style="color: #999;">0 artikel</small>
+                        </div>
+                    </div>
+                    
+                    <div class="popular-item">
+                        <div class="popular-number">📈</div>
+                        <div class="popular-title">
+                            <div>Total Artikel</div>
+                            <small style="color: #999;">{{ total_artikel or 0 }} artikel</small>
+                        </div>
+                    </div>
+                    
+                    <div class="popular-item">
+                        <div class="popular-number">✅</div>
+                        <div class="popular-title">
+                            <div>Rata-rata Kata</div>
+                            <small style="color: #999;">800-1200 kata</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AL-BAYAN</h3>
+                    <p><a href="{{ url_for('index') }}">Beranda</a></p>
+                    <p><a href="{{ url_for('index') }}">Artikel</a></p>
+                    <p><a href="{{ url_for('khazanah') }}">Khazanah</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>ADMIN</h3>
+                    <p><a href="{{ url_for('admin_dashboard') }}">Dashboard</a></p>
+                    <p><a href="{{ url_for('tambah_artikel') }}">Tambah Artikel</a></p>
+                    <p><a href="{{ url_for('admin_dashboard') }}">Kelola Artikel</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>BANTUAN</h3>
+                    <p>Email: admin@albayan.com</p>
+                    <p>Telepon: +62 21 1234 5678</p>
+                    <p>Jam Kerja: 08:00 - 16:00</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                Al-Bayan Balai Literasi © 2025 - Form Tambah Artikel
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Preview gambar saat upload
+        document.getElementById('gambar').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            // Validasi ukuran file
+            if (file.size > 2 * 1024 * 1024) {
+                alert('Ukuran gambar maksimal 2MB!');
+                this.value = '';
+                return;
+            }
+            
+            // Validasi tipe file
+            const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
+            if (!validTypes.includes(file.type)) {
+                alert('Format gambar harus JPG, PNG, atau GIF!');
+                this.value = '';
+                return;
+            }
+            
+            // Tampilkan preview
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const previewContainer = document.getElementById('imagePreviewContainer');
+                const previewImage = document.getElementById('imagePreview');
+                
+                previewContainer.style.display = 'block';
+                previewImage.src = e.target.result;
+                
+                // Update preview di section preview
+                const previewImageContainer = document.getElementById('previewImageContainer');
+                previewImageContainer.style.display = 'block';
+                previewImageContainer.innerHTML = `
+                    <img src="${e.target.result}" 
+                         alt="Preview gambar artikel" 
+                         style="width: 100%; height: 200px; object-fit: cover; border-radius: 4px;">
+                `;
+            };
+            reader.readAsDataURL(file);
+        });
+        
+        // Live preview untuk judul
+        const judulInput = document.getElementById('judul');
+        const previewTitle = document.getElementById('previewTitle');
+        
+        judulInput.addEventListener('input', function() {
+            if (this.value.trim()) {
+                previewTitle.textContent = this.value;
+                previewTitle.style.color = '#2c3e50';
+            } else {
+                previewTitle.textContent = 'Judul Artikel Akan Ditampilkan Di Sini';
+                previewTitle.style.color = '#777';
+            }
+        });
+        
+        // Live preview untuk kategori
+        const kategoriSelect = document.getElementById('kategori');
+        const previewCategory = document.getElementById('previewCategory');
+        
+        kategoriSelect.addEventListener('change', function() {
+            previewCategory.textContent = this.value || '-';
+        });
+        
+        // Live preview untuk penulis
+        const penulisInput = document.getElementById('penulis');
+        const previewAuthor = document.getElementById('previewAuthor');
+        
+        penulisInput.addEventListener('input', function() {
+            previewAuthor.textContent = this.value.trim() || 'Admin';
+        });
+        
+        // Live preview untuk status
+        const statusRadios = document.querySelectorAll('input[name="status"]');
+        const previewStatus = document.getElementById('previewStatus');
+        
+        statusRadios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.checked) {
+                    previewStatus.textContent = this.value === 'published' ? 'Published' : 'Draft';
+                    previewStatus.style.color = this.value === 'published' ? '#27ae60' : '#e67e22';
+                }
+            });
+        });
+        
+        // Live preview untuk isi artikel
+        const isiTextarea = document.getElementById('isi');
+        const previewContent = document.getElementById('previewContent');
+        
+        isiTextarea.addEventListener('input', function() {
+            if (this.value.trim()) {
+                // Basic sanitization for preview (in production, use a proper sanitizer)
+                let content = this.value
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/&lt;strong&gt;(.*?)&lt;\/strong&gt;/g, '<strong>$1</strong>')
+                    .replace(/&lt;em&gt;(.*?)&lt;\/em&gt;/g, '<em>$1</em>')
+                    .replace(/&lt;h3&gt;(.*?)&lt;\/h3&gt;/g, '<h3 style="color: #2c3e50; margin: 15px 0 10px 0;">$1</h3>')
+                    .replace(/&lt;p&gt;(.*?)&lt;\/p&gt;/g, '<p style="margin-bottom: 10px;">$1</p>')
+                    .replace(/\n/g, '<br>');
+                
+                previewContent.innerHTML = content;
+            } else {
+                previewContent.innerHTML = '<p style="font-style: italic; color: #777;">Isi artikel akan ditampilkan di sini saat Anda mengetik...</p>';
+            }
+        });
+        
+        // Live preview untuk tags
+        const tagsInput = document.getElementById('tags');
+        const previewTags = document.getElementById('previewTags');
+        
+        tagsInput.addEventListener('input', function() {
+            if (this.value.trim()) {
+                previewTags.textContent = this.value;
+            } else {
+                previewTags.textContent = '-';
+            }
+        });
+        
+        // Character and word counter
+        isiTextarea.addEventListener('input', function() {
+            const text = this.value;
+            
+            // Character count
+            const charCount = text.length;
+            document.getElementById('charCount').textContent = charCount;
+            
+            // Word count
+            const words = text.trim().split(/\s+/).filter(word => word.length > 0);
+            const wordCount = text.trim() ? words.length : 0;
+            document.getElementById('wordCount').textContent = wordCount;
+            
+            // Update color based on length
+            const charCountElement = document.getElementById('charCount');
+            if (charCount < 500) {
+                charCountElement.style.color = '#e74c3c';
+                charCountElement.title = 'Artikel terlalu pendek (minimal 500 karakter)';
+            } else if (charCount < 1000) {
+                charCountElement.style.color = '#e67e22';
+                charCountElement.title = 'Artikel cukup pendek';
+            } else if (charCount < 3000) {
+                charCountElement.style.color = '#27ae60';
+                charCountElement.title = 'Panjang artikel optimal';
+            } else {
+                charCountElement.style.color = '#3498db';
+                charCountElement.title = 'Artikel panjang (bagus untuk SEO)';
+            }
+        });
+        
+        // Auto-resize textarea
+        isiTextarea.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = this.scrollHeight + 'px';
+        });
+        
+        // Trigger initial resize
+        setTimeout(() => {
+            isiTextarea.style.height = isiTextarea.scrollHeight + 'px';
+            isiTextarea.dispatchEvent(new Event('input'));
+        }, 100);
+        
+        // Form validation before submit
+        const form = document.querySelector('form');
+        form.addEventListener('submit', function(e) {
+            const judul = judulInput.value.trim();
+            const kategori = kategoriSelect.value;
+            const gambar = document.getElementById('gambar').files[0];
+            const isi = isiTextarea.value.trim();
+            
+            let errors = [];
+            
+            if (!judul) {
+                errors.push('Judul artikel harus diisi');
+                judulInput.style.borderColor = '#e74c3c';
+            } else {
+                judulInput.style.borderColor = '';
+            }
+            
+            if (!kategori) {
+                errors.push('Kategori harus dipilih');
+                kategoriSelect.style.borderColor = '#e74c3c';
+            } else {
+                kategoriSelect.style.borderColor = '';
+            }
+            
+            if (!gambar) {
+                errors.push('Gambar utama harus diupload');
+                document.getElementById('gambar').style.borderColor = '#e74c3c';
+            } else {
+                document.getElementById('gambar').style.borderColor = '';
+            }
+            
+            if (!isi || isi.length < 500) {
+                errors.push('Isi artikel minimal 500 karakter');
+                isiTextarea.style.borderColor = '#e74c3c';
+            } else {
+                isiTextarea.style.borderColor = '';
+            }
+            
+            if (errors.length > 0) {
+                e.preventDefault();
+                alert('Terjadi kesalahan:\n\n' + errors.join('\n'));
+            }
+        });
+        
+        // Reset border colors on input
+        const inputs = [judulInput, kategoriSelect, document.getElementById('gambar'), isiTextarea];
+        inputs.forEach(input => {
+            if (input) {
+                input.addEventListener('input', function() {
+                    this.style.borderColor = '';
+                });
+                if (input.tagName === 'SELECT') {
+                    input.addEventListener('change', function() {
+                        this.style.borderColor = '';
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>

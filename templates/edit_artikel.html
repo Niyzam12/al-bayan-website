@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Artikel - Al-Bayan Balai Literasi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        {% include 'includes/header.html' %}
+    </div>
+</header>
+
+<div class="container">
+    <div class="main-content">
+
+        <!-- Left -->
+        <div class="content-left">
+
+            <div class="breadcrumb">
+                <a href="{{ url_for('index') }}">beranda</a>
+                <a href="{{ url_for('admin_dashboard') }}">dashboard</a>
+                <span>edit artikel</span>
+            </div>
+
+            <div class="content-page">
+                <h2>Edit Artikel</h2>
+                <p>Ubah dan perbarui konten artikel.</p>
+            </div>
+
+            <div class="form-section">
+                <h2>Form Edit Artikel</h2>
+
+                <form method="POST"
+                      action="{{ url_for('edit_artikel', id=artikel.id) }}"
+                      enctype="multipart/form-data">
+
+                    <!-- Judul -->
+                    <div class="form-group">
+                        <label for="judul">Judul Artikel *</label>
+                        <input type="text" id="judul" name="judul"
+                               value="{{ artikel.judul }}"
+                               required maxlength="200"
+                               placeholder="Masukkan judul artikel">
+                    </div>
+
+                    <!-- Kategori -->
+                    <div class="form-group">
+                        <label for="kategori">Kategori *</label>
+                        <select id="kategori" name="kategori" required>
+                            {% set kategori_list = [
+                               'Tafsir Kontemporer','Tafsir Modern','Hermeneutika',
+                               'Fiqih Modern','Sejarah Tafsir','Kajian Hadis',
+                               'Semantik Al-Qur\'an','Khazanah', 'Lainnya'
+                            ] %}
+
+                            <option value="">Pilih Kategori</option>
+
+                            {% for k in kategori_list %}
+                                <option value="{{ k }}"
+                                    {% if artikel.kategori == k %}selected{% endif %}>
+                                    {{ k }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Upload Gambar -->
+                    <div class="form-group">
+                        <label for="gambar">Gambar Utama</label>
+                        <input type="file" id="gambar" name="gambar" accept="image/*">
+                        <small>Ukuran maksimal 2MB (JPG, PNG)</small>
+
+                        {% if artikel.gambar %}
+                        <div style="margin-top:10px;">
+                            <p>Gambar saat ini:</p>
+
+                            <img src="{{ url_for('static', filename='uploads/' ~ artikel.gambar) }}"
+                                 alt="Gambar artikel"
+                                 style="max-width:200px;border:1px solid #ddd;border-radius:4px;padding:5px;">
+
+                            <br>
+                            <label style="margin-top:5px;display:inline-block;">
+                                <input type="checkbox" name="hapus_gambar" value="1">
+                                Hapus gambar ini
+                            </label>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Isi -->
+                    <div class="form-group">
+                        <label for="isi">Isi Artikel *</label>
+                        <textarea id="isi" name="isi" rows="15"
+                                  required placeholder="Tulis isi artikel...">{{ artikel.isi }}</textarea>
+                        <small>Gunakan HTML untuk format teks</small>
+                    </div>
+
+                    <!-- Penulis -->
+                    <div class="form-group">
+                        <label for="penulis">Penulis</label>
+                        <input type="text" id="penulis" name="penulis"
+                               value="{{ artikel.penulis or 'Admin' }}"
+                               placeholder="Nama penulis">
+                    </div>
+
+                    <!-- Status -->
+                    <div class="form-group">
+                        <label>Status</label>
+                        <div style="display:flex;gap:20px;">
+                            <label><input type="radio" name="status" value="published"
+                                {% if artikel.status == 'published' %}checked{% endif %}> Published</label>
+
+                            <label><input type="radio" name="status" value="draft"
+                                {% if artikel.status == 'draft' %}checked{% endif %}> Draft</label>
+                        </div>
+                    </div>
+
+                    <!-- Tags -->
+                    <div class="form-group">
+                        <label for="tags">Tags</label>
+                        <input type="text" id="tags" name="tags"
+                               value="{{ artikel.tags }}"
+                               placeholder="Pisahkan dengan koma">
+                    </div>
+
+                    <!-- Buttons -->
+                    <div style="display:flex;gap:15px;margin-top:30px;">
+                        <button type="submit" class="btn" style="flex:1;padding:12px;">Update Artikel</button>
+
+                        <a href="{{ url_for('admin_dashboard') }}"
+                           class="btn"
+                           style="background:#95a5a6;text-decoration:none;text-align:center;padding:12px;">
+                           Kembali
+                        </a>
+
+                        <button type="button" class="btn" style="background:#e74c3c;"
+                                onclick="if(confirm('Hapus artikel ini?')) document.getElementById('deleteForm').submit()">
+                            Hapus
+                        </button>
+                    </div>
+
+                </form>
+
+                <!-- Form Hapus -->
+                <form id="deleteForm" method="POST"
+                      action="{{ url_for('hapus_artikel', id=artikel.id) }}"
+                      style="display:none;">
+                </form>
+
+            </div>
+
+            <!-- PREVIEW -->
+            <div class="content-page" style="margin-top:30px;">
+                <h3>Preview</h3>
+
+                <div style="background:#f8f9fa;padding:20px;border-radius:5px;border:1px solid #e8f5e8;">
+
+                    <h4>{{ artikel.judul }}</h4>
+
+                    <div style="display:flex;gap:15px;margin:10px 0;font-size:14px;color:#666;">
+                        <span>Kategori: {{ artikel.kategori }}</span>
+                        <span>Penulis: {{ artikel.penulis or 'Admin' }}</span>
+
+                        <span>Status:
+                            {% if artikel.status == 'published' %}
+                                <span style="color:#27ae60;">Published</span>
+                            {% else %}
+                                <span style="color:#e67e22;">Draft</span>
+                            {% endif %}
+                        </span>
+                    </div>
+
+                    {% if artikel.gambar %}
+                    <div style="margin:15px 0;">
+                        <img src="{{ url_for('static', filename='uploads/' ~ artikel.gambar) }}"
+                             style="max-width:300px;border-radius:5px;">
+                    </div>
+                    {% endif %}
+
+                    <div style="max-height:200px;overflow:hidden;">
+                        {{ artikel.isi|safe|truncate(500) }}
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right -->
+        <div class="content-right">
+
+            <div class="popular-posts">
+                <h3>Aksi Cepat</h3>
+
+                <div class="popular-item" onclick="location.href='{{ url_for('admin_dashboard') }}'">
+                    <div class="popular-number">📊</div>
+                    <div class="popular-title">Dashboard Admin</div>
+                </div>
+
+                <div class="popular-item" onclick="location.href='{{ url_for('tambah_artikel') }}'">
+                    <div class="popular-number">📝</div>
+                    <div class="popular-title">Tambah Artikel</div>
+                </div>
+
+                <div class="popular-item"
+                     onclick="window.open('{{ url_for('artikel_detail', id=artikel.id) }}','_blank')">
+                    <div class="popular-number">👁️</div>
+                    <div class="popular-title">Lihat Artikel</div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+
+            <div class="footer-section">
+                <h3>ADMIN</h3>
+                <p><a href="{{ url_for('admin_dashboard') }}">Dashboard</a></p>
+                <p><a href="{{ url_for('tambah_artikel') }}">Tambah Artikel</a></p>
+            </div>
+
+            <div class="footer-section">
+                <h3>SISTEM</h3>
+                <p>Versi: 1.0</p>
+                <p>ID: {{ artikel.id }}</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>BANTUAN</h3>
+                <p>admin@albayan.com</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            Al-Bayan Balai Literasi © 2025 - Edit Mode
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Preview gambar
+    document.getElementById('gambar').addEventListener('change', function(e){
+        const file = e.target.files[0];
+        if (!file) return;
+
+        if (file.size > 2 * 1024 * 1024) {
+            alert('Ukuran maksimal 2MB!');
+            this.value = '';
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function(ev){
+            let preview = document.getElementById('imagePreview');
+
+            if (!preview) {
+                preview = document.createElement('img');
+                preview.id = 'imagePreview';
+                preview.style.maxWidth = '200px';
+                preview.style.marginTop = '10px';
+
+                document.querySelector('input[type="file"]').parentNode.appendChild(preview);
+            }
+
+            preview.src = ev.target.result;
+        };
+
+        reader.readAsDataURL(file);
+    });
+
+    // Auto resize textarea
+    const textarea = document.getElementById('isi');
+    textarea.addEventListener('input', function(){
+        this.style.height = 'auto';
+        this.style.height = this.scrollHeight + 'px';
+    });
+    textarea.style.height = textarea.scrollHeight + 'px';
+</script>
+
+</body>
+</html>

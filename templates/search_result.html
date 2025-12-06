@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Pencarian - {{ query }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="container">
+        {% include 'includes/header.html' %}
+    </div>
+</header>
+
+<div class="container search-result-container">
+
+    <h2>Hasil Pencarian: "{{ query }}"</h2>
+
+    {% if results %}
+        {% for artikel in results %}
+            <div class="search-item">
+                <img src="/static/uploads/{{ artikel.gambar }}" alt="{{ artikel.judul }}" class="search-thumb">
+
+                <div class="search-info">
+                    <h3>
+                        <a href="{{ url_for('artikel_detail', id=artikel.id) }}">
+                            {{ artikel.judul }}
+                        </a>
+                    </h3>
+
+                    <p class="search-date">{{ artikel.tanggal }} • {{ artikel.kategori }}</p>
+
+                    <p class="search-snippet">
+                        {{ artikel.isi[:150] }}...
+                    </p>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Tidak ditemukan hasil untuk pencarian ini.</p>
+    {% endif %}
+
+</div>
+
+
+
+</body>
+</html>

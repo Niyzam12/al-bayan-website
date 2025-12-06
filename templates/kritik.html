@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css')}}">
+    <title>Document</title>
+</head>
+<body>
+<header>
+       <div class="container">
+        {% include 'includes/header.html' %}
+       </div>
+</header>
+    <!-- Form Saran & Kritik Section -->
+    <div class="form-section-full">
+        <div class="container">
+            <div class="form-section-header">
+                <h2>FORM SARAN DAN KRITIK</h2>
+                <p>Berikan masukan berharga untuk pengembangan Al-Bayan Balai Literasi</p>
+            </div>
+            
+            <div class="form-container">
+                <div class="form-left">
+                    <h3>Mengapa Masukan Anda Penting?</h3>
+                    <ul class="benefits-list">
+                        <li>Membantu meningkatkan kualitas konten</li>
+                        <li>Memberikan arahan untuk pengembangan website</li>
+                        <li>Membuat Al-Bayan lebih relevan dengan kebutuhan pembaca</li>
+                        <li>Membangun komunitas literasi yang lebih baik</li>
+                        <li>Menciptakan ruang dialog yang konstruktif</li>
+                    </ul>
+                    
+                    <div class="contact-info">
+                        <h4>Kontak Langsung</h4>
+                        <p>Email: info@albayan.com</p>
+                        <p>Telepon: +62 21 1234 5678</p>
+                        <p>Jam Operasional: Senin - Jumat, 08:00 - 17:00 WIB</p>
+                    </div>
+                </div>
+                
+                <div class="form-right">
+                    <form id="saranForm" class="saran-form-horizontal">
+                        <div class="form-row">
+                            <div class="form-group-half">
+                                <label for="nama">Nama (Opsional)</label>
+                                <input type="text" id="nama" name="nama" placeholder="Nama Anda">
+                            </div>
+                            
+                            <div class="form-group-half">
+                                <label for="email">Email (Opsional)</label>
+                                <input type="email" id="email" name="email" placeholder="email@contoh.com">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group-full">
+                            <label for="jenis">Jenis Pesan</label>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="jenis" value="saran" checked>
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-label">Saran</span>
+                                </label>
+                                
+                                <label class="radio-option">
+                                    <input type="radio" name="jenis" value="kritik">
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-label">Kritik</span>
+                                </label>
+                                
+                                <label class="radio-option">
+                                    <input type="radio" name="jenis" value="masukan">
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-label">Masukan</span>
+                                </label>
+                                
+                                <label class="radio-option">
+                                    <input type="radio" name="jenis" value="lainnya">
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-label">Lainnya</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group-full">
+                            <label for="pesan">Pesan Anda *</label>
+                            <textarea id="pesan" name="pesan" rows="6" placeholder="Tulis saran, kritik, atau masukan Anda di sini..." required></textarea>
+                        </div>
+                        
+                        <div class="form-group-full">
+                            <div class="checkbox-group">
+                                <label class="checkbox-option">
+                                    <input type="checkbox" id="notifikasi" name="notifikasi">
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-label">Saya ingin mendapatkan notifikasi balasan via email</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn-submit-large">
+                                <span class="btn-icon">📨</span>
+                                Kirim Pesan
+                            </button>
+                            <button type="reset" class="btn-reset">Reset Form</button>
+                        </div>
+                    </form>
+                    
+                    <div id="formMessage" class="form-message-horizontal"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <a href="{{ url_for('index')}}"><h2>kembali</h2></a>
+
+                </div>
+            </div>    
+        </div>
+    </footer>
+</body>
+</html>

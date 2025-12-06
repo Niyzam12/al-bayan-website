@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirim Tulisan - Al-Bayan Balai Literasi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css')}}">
+</head>
+<body>
+ <!-- Header -->
+<header>
+       <div class="container">
+        {% include 'includes/header.html' %}
+       </div>
+</header>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="content-left">
+               <div class="breadcrumb">
+                    <a href="{{ url_for('index')}}">Beranda</a>
+                 <!-- Marquee sebagai bagian dari breadcrumb -->
+    <div class="breadcrumb-marquee-inline">
+        <span class="marquee-text">
+            Quranologi Ibn Taimiyah [Series 2]: Ta'wil, Muhkam dan Mutasyabih • 
+            Kajian Tafsir Kontemporer • Hadis-Hadis Pilihan • Fiqih Modern
+        </span>
+    </div>    
+                </div>
+                
+                <!-- Manual Navigation Backup -->
+                <div style="background: #f8f9fa; padding: 10px; border-radius: 5px; margin-bottom: 20px;">
+                    <a href="profile.html" style="color: #666; text-decoration: none; margin-right: 15px;">Profil</a>
+                    <a href="contact.html" style="color: #666; text-decoration: none;">Kontak</a>
+                </div>
+                
+                <div class="content-page">
+                    <h2>Bermuda – Kirim Tulisan</h2>
+                    
+                    <form id="submit-article-form">
+                        <div class="form-group">
+                            <label for="judul">Judul Artikel</label>
+                            <input type="text" id="judul" placeholder="Masukkan judul artikel">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="penulis">Nama Penulis</label>
+                            <input type="text" id="penulis" placeholder="Masukkan nama penulis">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email-penulis">Email Penulis</label>
+                            <input type="email" id="email-penulis" placeholder="Masukkan email penulis">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="kategori">Kategori</label>
+                            <select id="kategori">
+                                <option value="">Pilih kategori</option>
+                                <option value="tafsir">Tafsir</option>
+                                <option value="khazanah">Khazanah</option>
+                                <option value="hermeneutika">Hermeneutika</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="artikel">Isi Artikel</label>
+                            <textarea id="artikel" placeholder="Tulis artikel Anda di sini..." rows="15"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Kirim Artikel</button>
+                    </form>
+                    
+                    <div class="terms-section">
+                        <h3>Ketentuan Penulisan dan Pengiriman Artikel</h3>
+                        <h4>Syarat dan Ketentuan Artikel Esai</h4>
+                        <ol class="terms-list">
+                            <li>Panjang tulisan berkisar 1000-1500 kata dan setiap paragraf tidak lebih dari 5 baris (hal ini untuk memenuhi kebutuhan enterrianing media).</li>
+                            <li>Artikel esai yang dikirimkan merupakan karya orisinal yang belum pernah dipublikasikan sebelumnya.</li>
+                            <li>Artikel esai yang dikirimkan diperkenankan memotret angle manapun yang berkaitan dengan tema prioritas bulanan yang diangkat (ada tema khusus setiap bulannya), maupun tema selainnya.</li>
+                            <li>Batasan ambang plagiarisme artikel esai yang dikirimkan ialah 25% dan apabila lebih dari itu, maka tidak akan dimuat.</li>
+                            <li>Artikel esai ditulis menggunakan gaya penulisan ilmiah populer dan mengikuti aturan tata bahasa Indonesia yang disepakati (PUEBI/ EBI) serta memperhatikan penggunaan transliterasi.</li>
+                            <li>Dan seterusnya di isi nanti</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="articles-section">
+                    <!-- Artikel 1 -->
+                    <div class="article-card">
+                        <div class="article-img">poto</div>
+                        <div class="article-content">
+                            <span class="article-tag">Era Modern Kontemporer</span>
+                            <h3 class="article-title">Ajak Panditur Adı Kurat terhadap komy Suri Nominat dalın Hermanatik Sektbermaları</h3>
+                        </div>
+                    </div>
+                    
+                    <!-- Artikel 2 -->
+                    <div class="article-card">
+                        <div class="article-img">poto</div>
+                        <div class="article-content">
+                            <span class="article-tag">Era Modern Kontemporer; Takir</span>
+                            <h3 class="article-title">Ajak Panditur Adı dan Kant terhadap komy Suri Nominat dalın Hermanatik Sektbermaları</h3>
+                        </div>
+                    </div>
+                    
+                    <!-- Artikel 3 -->
+                    <div class="article-card">
+                        <div class="article-img">poto</div>
+                        <div class="article-content">
+                            <span class="article-tag">Era Modern Kontemporer; Takir</span>
+                            <h3 class="article-title">Ajak Panditur Adı dan Kant terhadap komy Suri Nominat dalın Hermanatik Sektbermaları</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-right">
+                <div class="popular-posts">
+                    <h3>Postingan Populer</h3>
+                    <div class="popular-item">
+                        <div class="popular-number">1</div>
+                        <div class="popular-title">Korupsi sebagai Pencurian Modern: Tafsir Kontekstual QS. Al-Maidah</div>
+                    </div>
+                    <div class="popular-item">
+                        <div class="popular-number">2</div>
+                        <div class="popular-title">Tafsir Masa Stagnan: Transisi Sejarah Tafsir</div>
+                    </div>
+                    <div class="popular-item">
+                        <div class="popular-number">3</div>
+                        <div class="popular-title">Melihat Lingkaran Hermeneutika Dita tip</div>
+                    </div>
+                    <div class="popular-item">
+                        <div class="popular-number">4</div>
+                        <div class="popular-title">Qur'anologi Ibn Taimiyah [Series I]</div>
+                    </div>
+                    <div class="popular-item">
+                        <div class="popular-number">5</div>
+                        <div class="popular-title">Hermeneutika dalam Studi Al-Qur'an</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+       <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>PROFIL</h3>
+                    <p><a href="{{ url_for('profile')}}">Tentang Kami</a></p>
+                    <p><a href="{{ url_for('visi')}}">visi dan Misi</a></p>
+                    <p><a href="{{ url_for('sejarah')}}">sejarah</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>CONTACT</h3>
+                    <p><a href="{{ url_for('contact')}}">Hubungi Kami</a></p>
+                    <p>Email: info@albayan.com</p>
+                    <p>Telepon: +62 21 1234 5678</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>FORM SARAN DAN KRITIK</h3>
+                    <p>Berikan masukan untuk pengembangan kami</p>
+                    <li><a href="{{ url_for('kritik')}}">kritik dan saran</a></li>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                Copyright ©2025 kpk II
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js')}}"></script>
+</body>
+</html>

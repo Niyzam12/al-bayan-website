@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ artikel.judul }} - Al-Bayan Balai Literasi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="container">
+        {% include 'includes/header.html' %}
+    </div>
+</header>
+
+<div class="container">
+    <div class="main-content">
+
+        <!-- ==================== KONTEN KIRI ==================== -->
+        <div class="content-left">
+
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <a href="{{ url_for('index') }}">Beranda</a>
+                
+            </div>
+
+            <!-- HERO GAMBAR -->
+            <div class="hero-article" style="margin-bottom: 30px;">
+                <div class="hero-image">
+                    <img src="{{ url_for('static', filename='uploads/' ~ artikel.gambar) }}" alt="{{ artikel.judul }}">
+                </div>
+
+                <div class="hero-content">
+                    <div class="article-meta">
+                        <span class="article-date">{{ artikel.tanggal }}</span>
+                        <span class="article-category">{{ artikel.kategori }}</span>
+                    </div>
+                    <h1 class="hero-title">{{ artikel.judul }}</h1>
+                </div>
+            </div>
+
+            <!-- ==================== ISI ARTIKEL ==================== -->
+           <div class="article-body">
+            {{ artikel.isi | safe }}
+          </div>
+
+
+        </div>
+
+        <!-- ==================== KONTEN KANAN ==================== -->
+        <div class="content-right">
+            <div class="popular-posts">
+                <h3>Postingan Populer</h3>
+
+                <div class="popular-item">
+                    <div class="popular-number">1</div>
+                    <div class="popular-title">Kajian Tafsir Kontemporer</div>
+                </div>
+
+                <div class="popular-item">
+                    <div class="popular-number">2</div>
+                    <div class="popular-title">Qur'anologi Ibn Taimiyah</div>
+                </div>
+
+                <div class="popular-item">
+                    <div class="popular-number">3</div>
+                    <div class="popular-title">Hermeneutika Al-Qur'an</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

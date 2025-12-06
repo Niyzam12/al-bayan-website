@@ -1,0 +1,69 @@
+<!-- HEADER START -->
+<div class="header-top">
+
+    <!-- Logo -->
+    <div class="logo-container">
+        <img src="{{ url_for('static', filename='images/Logo.png') }}" class="logo-img" alt="Logo">
+        <div class="logo">Al-Bayan<span>Balai Literasi</span></div>
+    </div>
+
+    <!-- Bagian Bawah Header -->
+    <div class="header-bottom-row">
+
+        <!-- Hamburger Menu -->
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <!-- MENU NAVIGASI -->
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="{{ url_for('index') }}" class="{% if request.endpoint=='index' %}active{% endif %}">Beranda</a></li>
+            <li><a href="{{ url_for('tafsir') }}" class="{% if request.endpoint=='tafsir' %}active{% endif %}">Tafsir</a></li>
+            <li><a href="{{ url_for('khazanah') }}" class="{% if request.endpoint=='khazanah' %}active{% endif %}">Khazanah</a></li>
+            <li><a href="{{ url_for('kirim_tulisan') }}" class="{% if request.endpoint=='kirim_tulisan' %}active{% endif %}">Kirim Tulisan</a></li>
+
+            {% if 'admin' in session %}
+                <li><a href="{{ url_for('admin_dashboard') }}">Dashboard Admin</a></li>
+                <li><a href="{{ url_for('admin_logout') }}" class="logout">Logout</a></li>
+            {% endif %}
+        </ul>
+
+        <!-- Search Bar -->
+        <form action="{{ url_for('search') }}" method="GET" class="search-form">
+          <input type="text" name="q" placeholder="Cari artikel..." required>
+          <button type="submit">Cari</button>
+        </form>
+
+    </div>
+</div>
+
+<!-- JS FINAL -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const hamburger = document.getElementById("hamburger");
+    const navMenu = document.getElementById("navMenu");
+
+    // Klik hamburger → buka/tutup menu
+    hamburger.addEventListener("click", function (e) {
+        e.stopPropagation(); 
+        navMenu.classList.toggle("show");
+    });
+
+    // Klik di luar menu → tutup menu
+    document.addEventListener("click", function (e) {
+        if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+            navMenu.classList.remove("show");
+        }
+    });
+
+    // Resize window
+    window.addEventListener("resize", function () {
+        if (window.innerWidth > 900) {
+            navMenu.classList.remove("show");
+        }
+    });
+});
+</script>
+<!-- HEADER END -->

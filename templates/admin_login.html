@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin - Al-Bayan Balai Literasi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* Background modern */
+        body {
+            background: linear-gradient(135deg, #e0f7f7, #ffffff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* Container login modern */
+        .login-container {
+            background: rgba(255,255,255,0.95);
+            padding: 50px 35px;
+            border-radius: 16px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .login-container:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Logo + teks tetap */
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .logo-wrapper img.logo-img {
+            width: 60px;
+            margin-right: 12px;
+        }
+
+        .logo-text .al-bayan {
+            font-size: 26px;
+            font-weight: bold;
+            color: #000;
+            line-height: 1;
+        }
+
+        .logo-text .balai-literasi {
+            font-size: 14px;
+            color: #1d9292;
+            line-height: 1;
+        }
+
+        /* Judul form */
+        .login-container h2 {
+            margin-bottom: 25px;
+            color: #1d9292;
+            letter-spacing: 0.5px;
+        }
+
+        /* Input modern */
+        .login-container input[type="text"],
+        .login-container input[type="password"] {
+            width: 100%;
+            padding: 14px 15px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .login-container input[type="text"]:focus,
+        .login-container input[type="password"]:focus {
+            border-color: #1d9292;
+            box-shadow: 0 0 8px rgba(29,146,146,0.3);
+            outline: none;
+        }
+
+        /* Tombol modern */
+        .login-container button {
+            width: 100%;
+            padding: 14px;
+            background-color: #1d9292;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .login-container button:hover {
+            background-color: #147575;
+            transform: translateY(-2px);
+        }
+
+        .error-message {
+            color: #f44336;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+
+        <!-- Logo + teks -->
+        <div class="logo-wrapper">
+            <img src="{{ url_for('static', filename='images/Logo.png') }}" alt="Logo" class="logo-img">
+            <div class="logo-text">
+                <div class="al-bayan">Al-Bayan</div>
+                <div class="balai-literasi">Balai Literasi</div>
+            </div>
+        </div>
+
+        <h2>Login Admin</h2>
+
+        <form method="POST">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+
+        {% if error %}
+            <div class="error-message">{{ error }}</div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

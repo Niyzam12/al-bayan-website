@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tafsir - Al-Bayan Balai Literasi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css')}}">
+</head>
+<body>
+
+<header>
+    <div class="container">
+        {% include 'includes/header.html' %}
+    </div>
+</header>
+
+<div class="container">
+    <div class="main-content">
+
+        <!-- ===================== KONTEN KIRI ===================== -->
+        <div class="content-left">
+
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <a href="{{ url_for('index')}}">Beranda</a>
+
+                <div class="breadcrumb-marquee-inline">
+                    <span class="marquee-text">
+                        Quranologi Ibn Taimiyah [Series 2] • Kajian Tafsir • Hermeneutika • Fiqih Modern
+                    </span>
+                </div>
+            </div>
+
+            <div class="content-page">
+                <h2>Kajian Tafsir Al-Qur'an</h2>
+                <p>Temukan berbagai artikel tafsir Al-Qur'an dengan pendekatan ilmiah, kontekstual, dan kontemporer.</p>
+            </div>
+
+            <!-- ===================== HERO (Artikel Terbaru) ===================== -->
+            {% if artikel_list %}
+                {% set artikel = artikel_list[0] %}
+                <div class="hero-article" style="margin-bottom: 30px;">
+                    <div class="hero-image">
+                        <img src="{{ url_for('static', filename='uploads/' ~ artikel.gambar) }}" alt="{{ artikel.judul }}">
+                    </div>
+
+                    <div class="hero-content">
+                        <div class="article-meta">
+                            <span class="article-date">{{ artikel.tanggal }}</span>
+                            <span class="article-category">{{ artikel.kategori }}</span>
+                        </div>
+
+                        <h1 class="hero-title">
+                            <a href="{{ url_for('artikel_detail', id=artikel.id) }}">
+                                {{ artikel.judul }}
+                            </a>
+                        </h1>
+                    </div>
+                </div>
+            {% endif %}
+
+            <!-- ===================== DAFTAR ARTIKEL (LIST) ===================== -->
+            <div class="articles-section">
+
+                {% for a in artikel_list %}
+                    {% if not loop.first %}   {# Skip hero article #}
+
+                    <div class="article-card">
+                        <div class="article-img">
+                            <img src="{{ url_for('static', filename='uploads/' ~ a.gambar) }}" alt="{{ a.judul }}">
+                        </div>
+
+                        <div class="article-content">
+                            <span class="article-tag">{{ a.kategori }}</span>
+
+                            <h3 class="article-title">
+                                <a href="{{ url_for('artikel_detail', id=a.id) }}">
+                                    {{ a.judul }}
+                                </a>
+                            </h3>
+
+                            <div class="article-date" style="font-size:12px; margin-top:5px;">
+                                {{ a.tanggal }}
+                            </div>
+                        </div>
+                    </div>
+
+                    {% endif %}
+                {% endfor %}
+
+                {% if artikel_list|length == 1 %}
+                    <p>Belum ada artikel tafsir lainnya.</p>
+                {% endif %}
+
+            </div>
+        </div>
+
+        <!-- ===================== KONTEN KANAN (SIDEBAR) ===================== -->
+        <div class="content-right">
+            <div class="popular-posts">
+                <h3>Postingan Populer</h3>
+
+                {% for p in artikel_populer %}
+                <div class="popular-item">
+                    <div class="popular-number">{{ loop.index }}</div>
+                    <div class="popular-title">{{ p.judul }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js')}}"></script>
+
+</body>
+</html>
